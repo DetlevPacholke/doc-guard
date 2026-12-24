@@ -8,7 +8,8 @@ Für den Dauerbetrieb der Schleuse auf einem Windows-Rechner hinter einem Revers
 - Windows-Sprachpaket Deutsch oder Englisch mit Texterkennung (OCR)
 - Internetzugang nur für die Installation der Pakete, danach nicht mehr
 
-**Windows Server:** nicht getestet. Der Selbsttest zeigt, ob die Texterkennung vorhanden ist.
+**Windows Server:** Selbsttest und alle automatischen Tests laufen auf Windows Server 2025 (GitHub Actions). Ein Dauerbetrieb dort und ältere Versionen
+sind nicht getestet. Der Selbsttest zeigt, ob die Texterkennung vorhanden ist.
 
 **Linux:** nicht getestet und so nicht einsatzbereit. Es fehlen dort Texterkennung (Scans und Bilder blieben alle in Quarantäne), Speichergrenze und Schutz der
 Schlüsseldatei durch das Betriebssystem. Nötig wären eine andere OCR in `docguard/ocr.py` (`_engine`, `_recognize`), neue Schwellenwerte samt vollem Testlauf

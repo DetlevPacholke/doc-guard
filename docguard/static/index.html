@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="token" content="{{token}}">
+<title>doc-guard</title><link rel="stylesheet" href="/static/app.css"><script src="/static/app.js" defer></script>
+</head>
+<body>
+<main>
+  <header><h1>Dokumente auf verdeckte KI-Anweisungen prüfen</h1>
+  <p>Die Prüfung läuft nur auf diesem Rechner. Die hochgeladene Kopie wird danach gelöscht, der Bericht bleibt, bis Sie ihn löschen.</p></header>
+  <section id="drop">
+    <p><strong>PDF, DOCX oder Bilder hierher ziehen</strong></p>
+    <p><button id="pick" type="button">Dateien auswählen</button> <button id="pickdir" type="button" class="plain">Ordner auswählen</button></p>
+    <p class="mut">JPG, PNG, WEBP, TIFF, GIF und BMP. Höchstens 50 MB je Datei</p>
+    <input id="files" type="file" multiple accept=".pdf,.docx,.jpg,.jpeg,.png,.webp,.tif,.tiff,.gif,.bmp" hidden><input id="dir" type="file" webkitdirectory hidden>
+  </section>
+  <p id="msg" role="alert" hidden></p>
+  <section aria-live="polite">
+    <h2>Prüfungen</h2>
+    <p id="empty" class="mut">Noch keine Dokumente geprüft.</p>
+    <table id="list" hidden><thead><tr><th>Datei</th><th>Ergebnis</th><th>Befunde</th><th><span class="sr">Aktionen</span></th></tr></thead><tbody></tbody></table>
+  </section>
+  <footer class="mut">doc-guard {{version}}. Ein Treffer ist ein Verdacht, kein Beweis. „Freigabe“ heißt: mit den vorhandenen Prüfungen nichts gefunden.</footer>
+</main>
+</body>
+</html>

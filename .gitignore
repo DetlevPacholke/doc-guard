@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Berichte, Ablage und Geheimnisse gehören nie ins Repository
+daten/
+berichte/
+schleuse/
+!docguard/schleuse/
+*.db
+*.db-wal
+*.db-shm
+*.dat
+*.key
+.env
+einrichtungscode.txt

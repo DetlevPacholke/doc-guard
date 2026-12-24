@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Schleuse</title><link rel="stylesheet" href="static/app.css"><link rel="stylesheet" href="static/schleuse.css"><script src="static/app.js" defer></script>
+</head>
+<body>
+<main>
+  <nav id="nav" hidden aria-label="Bereiche"><strong>Schleuse</strong><a href="#uebersicht" class="pruefer">Übersicht</a><a href="#dokumente">Dokumente</a><a href="#textpruefung" class="pruefer">Textprüfung</a><a href="#verwaltung" class="admin">Verwaltung</a><a href="#protokoll" class="admin">Protokoll</a>
+    <span class="right"><a id="home" hidden>Zum Portal</a> <span id="who" class="mut"></span> <a href="#passwort" class="own">Passwort</a> <button id="logout" type="button" class="plain small own">Abmelden</button></span></nav>
+  <p id="msg" role="alert" hidden></p>
+  <div id="view"></div>
+  <footer class="mut">doc-guard {{version}}. Ein Treffer ist ein Verdacht, kein Beweis. „Freigegeben“ heißt: mit den vorhandenen Prüfungen nichts gefunden oder von einem Menschen entschieden.</footer>
+</main>
+
+<template id="t-setup"><h1>Schleuse einrichten</h1><p class="mut">Legen Sie den ersten Administrator an. Der Einrichtungscode steht im Programmfenster und in der Datei einrichtungscode.txt in der Ablage.</p>
+  <form class="card narrow"><label>Einrichtungscode<input name="code" required autocomplete="off"></label><label>Name<input name="name" required maxlength="60" autocomplete="username"></label>
+  <label>Passwort, mindestens 12 Zeichen<input name="passwort" type="password" required minlength="12" autocomplete="new-password"></label><button>Einrichten</button></form></template>
+
+<template id="t-login"><h1>Anmelden</h1>
+  <form class="card narrow"><label>Name<input name="name" required autocomplete="username"></label><label>Passwort<input name="passwort" type="password" required autocomplete="current-password"></label><button>Anmelden</button></form></template>
+
+<template id="t-passwort"><h1>Passwort ändern</h1><p class="mut">Danach melden Sie sich neu an.</p>
+  <form class="card narrow"><label>Bisheriges Passwort<input name="alt" type="password" required autocomplete="current-password"></label><label>Neues Passwort, mindestens 12 Zeichen<input name="neu" type="password" required minlength="12" autocomplete="new-password"></label><button>Ändern</button></form></template>
+
+<template id="t-uebersicht"><h1>Übersicht</h1>
+  <div id="kpis"></div>
+  <section class="card"><h2>Geprüfte Dokumente je Tag</h2><p class="mut">Letzte 30 Tage nach Eingang, Ergebnis der automatischen Prüfung</p>
+    <div id="legend"></div><div id="chart"></div>
+    <details><summary>Als Tabelle</summary><div class="scroll"><table><thead><tr><th>Tag</th><th>Unauffällig</th><th>Auffällig</th><th>Nicht prüfbar</th></tr></thead><tbody id="days"></tbody></table></div></details></section>
+  <div class="cols"><section class="card"><h2>Häufigste Befunde</h2><p class="mut">Letzte 30 Tage</p><div id="marks"></div></section>
+  <section class="card"><h2>Bereiche</h2><p class="mut">Alle vorhandenen Dokumente</p><table><thead><tr><th>Bereich</th><th>Dokumente</th><th>Offen</th></tr></thead><tbody id="areas"></tbody></table></section></div></template>
+
+<template id="t-dokumente"><h1>Dokumente</h1>
+  <section id="drop" class="pruefer"><p><strong>PDF, DOCX oder Bilder hierher ziehen</strong></p>
+    <p><label class="inline">Bereich <span id="areabox"></span></label> <button id="pick" type="button">Dateien auswählen</button></p>
+    <p class="mut">Unauffällige Dokumente werden automatisch freigegeben. Alles andere wartet hier auf eine Entscheidung. <span id="limits"></span></p>
+    <input id="files" type="file" multiple hidden></section>
+  <div id="tabs" class="pruefer" role="group" aria-label="Ansicht"></div>
+  <form id="filter" class="row"><label>Suche nach Name<input name="suche" type="search" maxlength="200"></label><label>Bereich<select name="bereich"><option value="">Alle</option></select></label>
+    <label>Eingang von<input name="von" type="date"></label><label>bis<input name="bis" type="date"></label><button class="plain">Filtern</button><a id="csv" class="pruefer">Als CSV laden</a></form>
+  <div id="bulk" class="card" hidden><p><strong id="picked"></strong> Freigeben geht nur einzeln, nach Ansicht des Textes.</p>
+    <label for="bulkreason">Begründung für das Ablehnen (wird protokolliert)</label><textarea id="bulkreason" rows="2" maxlength="1000"></textarea><p id="bulkbuttons"></p></div>
+  <p id="empty" class="mut" hidden></p>
+  <table id="list" hidden><thead><tr><th class="sel pruefer"><input type="checkbox" id="all" aria-label="Alle auf dieser Seite auswählen"></th><th>Datei</th><th class="opt">Bereich</th><th>Zustand</th><th class="opt">Eingang</th></tr></thead><tbody></tbody></table>
+  <p id="pages"></p></template>
+
+<template id="t-dokument"><p><a href="#dokumente">Zurück zur Liste</a></p><h1 id="name"></h1><p id="meta" class="mut"></p>
+  <p id="why" class="note" hidden></p><p id="twins" class="note" hidden></p>
+  <section class="card pruefer" id="decide"><h2>Entscheidung</h2><p id="hint"></p>
+    <label for="reason">Begründung (wird protokolliert)</label><textarea id="reason" rows="2" maxlength="1000"></textarea><p id="buttons"></p></section>
+  <h2>Text für die KI</h2><p class="mut">Genau dieser Text wird nach der Freigabe ausgegeben. Versteckter Text ist nicht enthalten.</p><pre id="text" tabindex="0"></pre>
+  <div class="pruefer"><h2>Prüfbericht</h2><p><a id="full" target="_blank" rel="noopener">Bericht in neuem Tab</a> · <a id="orig" download>Original herunterladen</a> <span class="mut">Auffällige Originale nur mit Vorsicht öffnen.</span></p><iframe id="report" title="Prüfbericht" sandbox="allow-modals"></iframe>
+  <h2>Verlauf</h2><table><tbody id="history"></tbody></table></div></template>
+
+<template id="t-textpruefung"><h1>Textprüfung</h1><p class="mut">Prüft eingefügten Text, etwa eine E-Mail oder eine Webseite, auf Anweisungen an eine KI und auf unsichtbare Zeichen. Der Text wird nicht gespeichert.</p>
+  <form id="f-text"><label>Text<textarea name="text" rows="10" required maxlength="200000"></textarea></label><button>Prüfen</button></form><div id="found" aria-live="polite"></div></template>
+
+<template id="t-verwaltung"><h1>Verwaltung</h1><div id="sub" role="group" aria-label="Teile der Verwaltung"></div><div id="part"></div></template>
+
+<template id="t-benutzer"><p class="mut">Leser sehen nur freigegebene Texte. Prüfer reichen ein und entscheiden. Administratoren dürfen alles. Mit Bereichen begrenzen Sie ein Konto auf einzelne Bereiche.</p>
+  <p id="portalnote" class="note" hidden>Konten mit dem Vermerk „Portal“ entstehen bei der ersten Anmeldung über das Portal. Ihre Rolle wird dort vergeben. Bereiche und Sperren gelten hier.</p>
+  <div class="scroll"><table><thead><tr><th>Name</th><th>Rolle</th><th>Bereiche</th><th>Status</th><th><span class="sr">Aktionen</span></th></tr></thead><tbody id="users"></tbody></table></div>
+  <h2>Benutzer anlegen</h2><form id="f-user" class="row"><label>Name<input name="name" required maxlength="60" autocomplete="off"></label><label>Passwort, mindestens 12 Zeichen<input name="passwort" type="password" required minlength="12" autocomplete="new-password"></label><label>Rolle<select name="rolle"><option value="leser">Leser</option><option value="pruefer" selected>Prüfer</option><option value="admin">Administrator</option></select></label><label>Bereiche, mit Komma getrennt (leer: alle)<input name="bereiche"></label><button>Benutzer anlegen</button></form>
+  <dialog id="edit"><form><h2 id="editname"></h2><label id="editrole">Rolle<select name="rolle"><option value="leser">Leser</option><option value="pruefer">Prüfer</option><option value="admin">Administrator</option></select></label><label>Bereiche, mit Komma getrennt (leer: alle)<input name="bereiche"></label><label id="editpw">Neues Passwort (leer: unverändert)<input name="passwort" type="password" minlength="12" autocomplete="new-password"></label><p id="editmsg" class="bad" role="alert"></p><button>Speichern</button> <button type="button" id="cancel" class="plain">Abbrechen</button></form></dialog></template>
+
+<template id="t-zugaenge"><p class="mut">Für Programme und KI. „Lesen“ liefert nur freigegebene Texte des Bereichs. „Einreichen“ nimmt Dokumente an, gibt aber keinen Text heraus.</p>
+  <div id="key" class="card" hidden><p><strong>Neuer Schlüssel.</strong> Er wird nur jetzt angezeigt. Speichern Sie ihn in einem Passwortmanager oder mit mcp-start.ps1, nicht im Chat.</p><p><code id="keytext"></code> <button type="button" id="copy" class="plain small">Kopieren</button></p></div>
+  <div class="scroll"><table><thead><tr><th>Name</th><th>Recht</th><th>Bereich</th><th>Zuletzt genutzt</th><th>Gültig bis</th><th><span class="sr">Aktionen</span></th></tr></thead><tbody id="clients"></tbody></table></div>
+  <h2>Zugang anlegen</h2><form id="f-client" class="row"><label>Name<input name="name" required maxlength="60"></label><label>Recht<select name="recht"><option value="lesen">Lesen</option><option value="einreichen">Einreichen</option></select></label><label>Bereich<input name="bereich" value="Allgemein" required maxlength="60"></label><label>Gültig in Tagen (0: unbegrenzt)<input name="tage" type="number" min="0" max="3650" value="0" required></label><button>Zugang anlegen</button></form></template>
+
+<template id="t-optionen"><form id="f-options" class="card">
+  <h2>Freigabe</h2><label class="check"><input type="checkbox" name="vier_augen"> Vier-Augen-Freigabe: Zwei verschiedene Personen müssen eine Freigabe aus der Quarantäne bestätigen</label>
+  <label>Bereiche ohne automatische Freigabe, einer je Zeile<textarea name="manuelle_bereiche" rows="3"></textarea></label>
+  <label>Eigene Suchbegriffe, einer je Zeile. Dokumente mit einem Treffer warten auf eine Entscheidung.<textarea name="begriffe" rows="4"></textarea></label>
+  <h2>Annahme</h2><label>Größte Datei in MB (1 bis 50)<input name="max_mb" type="number" min="1" max="50" required></label><fieldset><legend>Zugelassene Dateitypen</legend><div id="types"></div></fieldset>
+  <h2>Aufbewahrung</h2><label>Freigegebene und abgelehnte Dokumente löschen nach Tagen (0: nie)<input name="aufbewahrung_tage" type="number" min="0" max="3650" required></label>
+  <button>Speichern</button> <span id="saved" class="good" role="status"></span></form><p class="mut">Die Optionen können Prüfungen nur verschärfen. Sie geben nichts frei, was die Prüfung zurückhält.</p></template>
+
+<template id="t-system"><table><tbody id="sys"></tbody></table><h2>Selbsttest</h2><p class="mut">Prüft Texterkennung, Erkennung und Verschlüsselung mit eigenen Testbildern. Dauert bis zu einer Minute.</p><p><button id="selftest" type="button">Selbsttest starten</button></p><table id="testtable" hidden><tbody id="tests"></tbody></table></template>
+
+<template id="t-protokoll"><h1>Protokoll</h1><p id="intact"></p><form id="f-log" class="row"><label>Suche in Person, Aktion, Dokument und Einzelheit<input name="suche" type="search" maxlength="200"></label><button class="plain">Suchen</button><a id="logcsv">Als CSV laden</a></form><table><thead><tr><th>Zeit</th><th>Wer</th><th>Aktion</th><th>Einzelheit</th></tr></thead><tbody id="log"></tbody></table><p id="more"></p></template>
+</body>
+</html>

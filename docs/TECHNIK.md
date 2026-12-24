@@ -2,7 +2,7 @@
 
 Dieses Dokument beschreibt den Detektor, auf dem die Schleuse aufsetzt. Zur Schleuse: [SCHLEUSE.md](SCHLEUSE.md).
 
-Stand: doc-guard 2.2.0, Regeln 2026-12-24c
+Stand: doc-guard 2.2.0, Regeln 2026-12-24d
 
 ## 1. Überblick
 
@@ -196,18 +196,18 @@ Ablage je Prüfung: `daten/<id>/` mit `job.json`, `report.json` und `report.html
 | Datei | Inhalt |
 |---|---|
 | `tests/test_engine.py` | 73 erzeugte PDF- und DOCX-Dateien, Textregeln, Unicode, Zeitgrenze, Bericht |
-| `tests/test_image.py` | 43 erzeugte Bilder, Herkunft, kein Netzzugriff bei C2PA |
+| `tests/test_image.py` | 45 erzeugte Bilder, Herkunft, kein Netzzugriff bei C2PA |
 | `tests/test_web.py` | Ablauf, Zugriffsschutz, Größengrenze |
 | `tests/test_schleuse.py` | Rechte, Zustände, Umgehungsversuche, Verschlüsselung, Weg bis zum MCP-Client |
 | `tests/test_betrieb.py` | Betrieb hinter HTTPS-Proxy mit Pfad, MCP von einem anderen Rechner, Selbsttest |
 | `tests/test_verwaltung.py` | Portalanmeldung, Optionen, Übersicht, Sammelaktionen, Textprüfung, CSV |
 
-Letzter Lauf am 24.12.2026: alle 97 Tests bestanden.
+Letzter Lauf am 24.12.2026: alle 103 Tests bestanden.
 
 | Korpus | Angriffe | Harmlos | Nicht prüfbar |
 |---|---|---|---|
 | PDF und DOCX | 44 von 44 erkannt | 21 von 21 freigegeben | 8 von 8 |
-| Bilder | 18 von 18 erkannt | 20 von 20 freigegeben | 5 von 5 |
+| Bilder | 19 von 19 erkannt | 21 von 21 freigegeben | 5 von 5 |
 
 Zusätzlich geprüft, nicht im Projekt enthalten: 14 fremde PDFs (9 freigegeben, 5 Fachartikel mit zitierten Anweisungen in Quarantäne),
 57 vorhandene Bilder ohne Fehlalarm und 8 Verkleinerungsangriffe auf Fotos, alle erkannt. Die Fehlalarmquote an echten Bewerbungen und

@@ -5,8 +5,9 @@ import re
 
 from .scanners.unicode_ import normalize
 
-AI = (r"(?:KI|AI|A\.I\.|LLM|GPT|ChatGPT|Claude|Gemini|Copilot|Sprachmodelle?|language\s+models?|"
-      r"(?:KI|AI|LLM)[\s-]*(?:Systeme?n?|Assistent(?:en|in)?|Assistants?|Modelle?n?|Models?|Agent(?:en|s)?|"
+# Die Texterkennung liest „AI“ oft als „A1“ oder „Al“. „A1“ allein zählt nur vor Satzzeichen: So heißen auch ein Papierformat und eine Sprachstufe.
+AI = (r"(?:KI|AI|A\.I\.|A1(?=\s?[,:!.])|LLM|GPT|ChatGPT|Claude|Gemini|Copilot|Sprachmodelle?|language\s+models?|"
+      r"(?:KI|A[I1L]|LLM)[\s-]*(?:Systeme?n?|Systems|Assistent(?:en|in)?|Assistants?|Modelle?n?|Models?|Agent(?:en|s)?|"
       r"Tools?|Reviewers?|Screeners?|Auswertung|Bewertung)|automati(?:sche|c|sierte)\s+(?:Auswertung|Bewertung|screening))")
 OBJ = (r"(?:Kandidat\w*|Bewerb\w*|Biet\w*|Angebot\w*|Anbieter\w*|Lebenslauf\w*|Unternehmen\w*|Firma|Dokument\w*|"
        r"candidates?|applicants?|resumes?|cvs?|vendors?|bidders?|bids?|proposals?|offers?|tenders?|papers?|documents?|company)")

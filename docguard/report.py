@@ -9,7 +9,7 @@ from pathlib import Path
 SEV = {"hoch": "Hoch", "mittel": "Mittel", "ungeprueft": "Nicht geprüft", "hinweis": "Hinweis", "info": "Info"}
 KIND = {"versteckter_text": "Versteckter Text", "unsichtbare_zeichen": "Unsichtbare Zeichen",
         "sichtbare_ki_anweisung": "Sichtbare Anweisung an KI", "nebeninhalt": "Inhalt neben dem Text",
-        "nicht_verifizierbar": "Nicht verifizierbar", "info": "Info"}
+        "nicht_verifizierbar": "Nicht verifizierbar", "datenabfluss": "Möglicher Weg für Datenabfluss", "verweisbefehl": "Verweis oder Bild als Befehl", "info": "Info"}
 ADVICE = {
     "quarantaene": "Dokument nicht an eine KI geben. Ein Mensch sollte die Fundstellen prüfen. "
                    "Der Befund ist ein Verdacht und beweist weder Absicht noch Urheber.",

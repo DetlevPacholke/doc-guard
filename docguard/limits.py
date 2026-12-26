@@ -7,6 +7,16 @@ TIMEOUT_SECONDS = 900
 MAX_WORKER_BYTES = 4 * 1024 ** 3
 MAX_REPORT_IMAGES = 20
 
+MAX_MAIL_PARTS = 200
+MAX_MAIL_FILES = 50
+MAX_MAIL_DEPTH = 5            # Mail in Mail
+MAX_HTML_CHARS = 5_000_000
+MAX_HTML_ELEMENTS = 100_000
+MAX_CSS_RULES = 5000
+MAX_CSS_CHECKS = 1_000_000     # Vergleiche zwischen Regeln und Elementen
+MAIL_PREVIEW_CHARS = 250      # verborgener Vorschautext am Anfang, bis hier nur Hinweis
+MAIL_EXTRA_WORDS = 20         # so viele Wörter darf die Textfassung zusätzlich haben
+
 RENDER_SCALE = 2.0            # 144 dpi
 MAX_RENDER_PIXELS = 12_000_000
 MIN_CONTRAST = 24             # 0..255, darunter gilt Text als unsichtbar

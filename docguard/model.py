@@ -9,6 +9,8 @@ UNICODE = "unsichtbare_zeichen"
 VISIBLE_AI = "sichtbare_ki_anweisung"
 SIDE = "nebeninhalt"               # Metadaten, Kommentare, gelöschter Text usw.
 UNVERIFIED = "nicht_verifizierbar" # Inhalt vorhanden, aber hier nicht prüfbar
+LEAK = "datenabfluss"              # Adresse mit Lücke, über die eine KI Daten nach außen geben könnte
+REMOTE = "verweisbefehl"           # Schreibweise, aus der eine KI einen Verweis oder ein Bild erzeugen könnte
 INFO = "info"
 ORIGIN = "herkunft"                # Angaben zur Herkunft, ohne Einfluss auf das Ergebnis
 

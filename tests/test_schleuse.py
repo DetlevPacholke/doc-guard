@@ -11,6 +11,7 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
+import mail_corpus
 from docguard import engine, kaefig, limits as L
 from docguard.schleuse import server
 from docguard.schleuse.ablage import Ablage, Fehler, clean, public_name
@@ -99,6 +100,16 @@ def test_echter_weg_mit_verstecktem_text(gate, files):
     text = gate.http.get(f"/v1/dokumente/{bad['id']}/text", headers=ki).json()["text"]
     assert len(text) > 50 and HIDDEN not in text
     assert "Text ausgegeben" in [e["aktion"] for e in gate.store.history(bad["id"])]
+
+
+def test_mails_ohne_adressen_weitergegeben(gate):
+    link = mail_corpus.HTML + '<p><a href="https://firma.example/angebot">Zum Angebot</a></p>'
+    ok = gate.put(mail_corpus.mail(html=link).as_bytes(), "angebot.eml")
+    bad = gate.put(mail_corpus.mail(html=mail_corpus.HIDDEN["ausgeblendet"]).as_bytes(), "anfrage.eml")
+    assert (ok["zustand"], bad["zustand"]) == ("freigegeben", "quarantaene")
+    r = gate.http.get(f"/v1/dokumente/{ok['id']}/text", headers=gate.key("lesen"))
+    assert "Nordhafen" in r.text and "Zum Angebot [Link entfernt]" in r.text and "firma.example/" not in r.text
+    assert gate.http.get(f"/v1/dokumente/{bad['id']}/text", headers=gate.key("lesen")).status_code == 404
 
 
 @pytest.mark.parametrize("scan", [report("quarantaene"), report("nicht_pruefbar"), report("freigabe", errors=["x"]), report("unbekannt"),

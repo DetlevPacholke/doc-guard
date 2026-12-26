@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from . import content
 from .limits import HIDDEN_MIN_CHARS
-from .model import HIDDEN, INFO, ORIGIN, SIDE, UNICODE, UNVERIFIED, VISIBLE_AI, ScanResult
+from .model import HIDDEN, INFO, LEAK, ORIGIN, REMOTE, SIDE, UNICODE, UNVERIFIED, VISIBLE_AI, ScanResult
 
 QUARANTINE, NOT_SCANNABLE, NOTICE, CLEAR = "quarantaene", "nicht_pruefbar", "hinweis", "freigabe"
 LABEL = {QUARANTINE: "Quarantäne", NOT_SCANNABLE: "Nicht prüfbar",
@@ -22,7 +22,9 @@ def decide(r: ScanResult) -> dict:
                           else "mittel" if enough else "hinweis")
         elif f.kind == UNICODE:
             f.severity = "hoch" if f.signals else "mittel" if f.chars >= HIDDEN_MIN_CHARS else "hinweis"
-        elif f.kind == VISIBLE_AI:
+        elif f.kind == LEAK:
+            f.severity = "hoch"
+        elif f.kind in (VISIBLE_AI, REMOTE):
             f.severity = "mittel"
         elif f.kind == SIDE:
             f.severity = "hoch" if content.signals(f.text) else "hinweis"

@@ -15,9 +15,9 @@ async function call(url, opt = {}) {
 }
 
 async function send(files) {
-  const errors = [], ok = [...files].filter(f => /\.(pdf|docx|jpe?g|png|webp|tiff?|gif|bmp)$/i.test(f.name) && !f.name.startsWith("~$"));
+  const errors = [], ok = [...files].filter(f => /\.(pdf|docx|jpe?g|png|webp|tiff?|gif|bmp|eml)$/i.test(f.name) && !f.name.startsWith("~$"));
   const skipped = files.length - ok.length;
-  if (skipped) errors.push(skipped + " Datei(en) übersprungen: geprüft werden PDF, DOCX und Bilder (JPG, PNG, WEBP, TIFF, GIF, BMP).");
+  if (skipped) errors.push(skipped + " Datei(en) übersprungen: geprüft werden PDF, DOCX, Bilder (JPG, PNG, WEBP, TIFF, GIF, BMP) und E-Mails (EML).");
   fail(errors.join(" "));
   for (const f of ok) {
     const form = new FormData();

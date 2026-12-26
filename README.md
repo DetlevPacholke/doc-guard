@@ -2,7 +2,8 @@
 
 [English summary](#english-summary)
 
-Findet versteckten Text und Anweisungen an KI-Systeme in PDF- und DOCX-Dateien sowie in Bildern (JPG, PNG, WEBP, TIFF, GIF, BMP).
+Findet versteckten Text und Anweisungen an KI-Systeme in PDF- und DOCX-Dateien, in Bildern (JPG, PNG, WEBP, TIFF, GIF, BMP)
+und in E-Mails (EML).
 Auffällige Dokumente bleiben in Quarantäne, bis ein Mensch entscheidet. Eine KI bekommt nur den sichtbaren Text freigegebener Dokumente.
 Alles läuft auf dem eigenen Windows-Rechner, ohne Cloud und ohne Sprachmodell.
 
@@ -41,9 +42,9 @@ Rückgabewert: 0 = freigegeben, 1 = Quarantäne, 2 = mindestens eine Datei nicht
 
 | Status | Bedeutung |
 |---|---|
-| Quarantäne (hoch) | Versteckter Text oder Nebeninhalt mit Anweisung an eine KI |
-| Quarantäne (mittel) | Versteckter Text ohne Anweisung oder sichtbare Anweisung an eine KI |
-| Nicht prüfbar | Verschlüsselt, defekt, zu groß, Zeitgrenze erreicht, schlecht lesbarer Scan, reine Fotoseite oder Dateianhang |
+| Quarantäne (hoch) | Versteckter Text oder Nebeninhalt mit Anweisung an eine KI, in E-Mails auch Verweise mit einer Lücke für Daten |
+| Quarantäne (mittel) | Versteckter Text ohne Anweisung oder sichtbare Anweisung an eine KI, in E-Mails auch Bild- und Verweisbefehle im Text |
+| Nicht prüfbar | Verschlüsselt, defekt, zu groß, Zeitgrenze erreicht, schlecht lesbarer Scan, reine Fotoseite oder nicht prüfbarer Anhang |
 | Freigabe mit Hinweis | Kleinigkeiten, etwa Kommentare oder gelöschter Text im Änderungsverlauf |
 | Freigabe | Mit den vorhandenen Prüfungen nichts gefunden |
 
@@ -86,6 +87,21 @@ Nur als Hinweis, ohne Einfluss auf das Ergebnis:
 Nicht enthalten sind Steganografie in Pixeln, HEIC-Dateien und eine Erkennung von KI-Bildern oder Fälschungen anhand des Bildinhalts.
 Fehlende Angaben belegen nicht, dass ein Bild echt ist.
 
+## E-Mails
+
+Geprüft werden einzelne Mails als EML-Datei. In Thunderbird und im neuen Outlook lassen sie sich so speichern. MSG-Dateien gelten als „nicht prüfbar“.
+
+- Kopfzeilen, Text, HTML und Anhänge. PDF, DOCX, Bilder, einfache Texte und angehängte Mails werden mitgeprüft, alles andere ist „nicht prüfbar“.
+- Verborgener HTML-Text und Textfassungen, die von der angezeigten Fassung abweichen
+- Verweise und Bildadressen mit einer Lücke, in die eine KI vertrauliche Angaben eintragen könnte (Muster von EchoLeak, CVE-2025-32711)
+
+Die KI bekommt nur den sichtbaren Text. Links, Bilder und andere Webadressen werden daraus **immer** entfernt, auch bei unauffälligen Mails, denn eine
+geschickt formulierte Mail erkennt keine Textregel sicher. Mailadressen bleiben als Kontaktangabe stehen.
+Auch Verweise und Webadressen in den Anhängen fehlen im Text. Bei einzeln eingereichten Dokumenten bleiben sie erhalten.
+
+Das schützt nur eine KI, die Mails ausschließlich über doc-guard erhält. Ein Assistent mit direktem Zugriff auf das Postfach umgeht die Prüfung.
+Ob der Absender echt ist (SPF, DKIM, DMARC), wird nicht geprüft.
+
 ## Daten
 
 Dieser Abschnitt gilt für den Detektor. Die Schleuse speichert Inhalte verschlüsselt an einem eigenen Ort.
@@ -108,11 +124,11 @@ werden. Hochgeladene Kopien werden nach der Prüfung entfernt. Berichte nicht an
 
 ## English summary
 
-doc-guard detects hidden text and instructions aimed at AI systems (indirect prompt injection) in PDF, DOCX and image files.
+doc-guard detects hidden text and instructions aimed at AI systems (indirect prompt injection) in PDF, DOCX, image and e-mail (EML) files.
 It compares what a file stores with what a person can see, using render differences, OCR and fixed rules for German and English. No language model decides.
 
 - **Detector** (`start.bat`): scan files locally and read a report.
-- **Gateway** (`schleuse.bat`): suspicious files stay in quarantine until a person decides. An AI only receives the visible text of released documents, via REST or a read-only MCP server.
+- **Gateway** (`schleuse.bat`): suspicious files stay in quarantine until a person decides. An AI only receives the visible text of released documents (for e-mails without links and images), via REST or a read-only MCP server.
 
 Requires Windows 10/11, Python 3.12+ and the built-in Windows OCR. Everything runs locally. The user interface and documentation are in German.
 It reduces risk but does not remove it: known gaps are listed in [docs/TECHNIK.md](docs/TECHNIK.md), section 12. The false positive rate on real documents has not been measured.

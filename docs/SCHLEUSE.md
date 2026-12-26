@@ -98,7 +98,7 @@ sieht alle. Mit Bereichen gilt die Grenze überall: Liste, Bericht, Entscheidung
 | Vier-Augen-Freigabe | Zwei verschiedene Personen müssen zustimmen. Erneut prüfen verwirft die erste Zustimmung |
 | Bereiche ohne automatische Freigabe | Jedes Dokument wartet auf einen Menschen |
 | Eigene Suchbegriffe | Ein Treffer im sichtbaren Text oder Dateinamen hält das Dokument zurück |
-| Größte Datei, Dateitypen | Begrenzt die Annahme (413, 415) |
+| Größte Datei, Dateitypen | Begrenzt die Annahme (413, 415). Wer die Dateitypen schon einmal gespeichert hat, muss EML nach der Aktualisierung selbst anhaken |
 | Aufbewahrung | Löscht entschiedene Dokumente nach der Frist |
 
 Sammelaktionen gibt es für Ablehnen, Erneut prüfen und Löschen. Freigeben geht absichtlich nur einzeln. Zugänge für Programme können ein Ablaufdatum haben.

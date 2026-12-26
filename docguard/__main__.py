@@ -15,7 +15,7 @@ def main(argv=None) -> int:
     for s in (sys.stdout, sys.stderr):
         if hasattr(s, "reconfigure"):
             s.reconfigure(encoding="utf-8", errors="replace")
-    ap = argparse.ArgumentParser(prog="docguard", description="Findet verdeckte KI-Anweisungen in PDF, DOCX und Bildern.")
+    ap = argparse.ArgumentParser(prog="docguard", description="Findet verdeckte KI-Anweisungen in PDF, DOCX, Bildern und E-Mails.")
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("scan", help="Dateien oder Ordner prüfen")
     s.add_argument("paths", nargs="+", type=Path)
@@ -55,7 +55,7 @@ def main(argv=None) -> int:
         else:
             ap.error(f"nicht gefunden: {p}")
     if not files:
-        print("Keine passenden Dateien gefunden (PDF, DOCX, JPG, PNG, WEBP, TIFF, GIF, BMP).")
+        print("Keine passenden Dateien gefunden (PDF, DOCX, JPG, PNG, WEBP, TIFF, GIF, BMP, EML).")
         return 2
     a.out.mkdir(parents=True, exist_ok=True)
     worst = 0
